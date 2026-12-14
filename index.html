@@ -247,7 +247,7 @@
         <div class="faq__list">
           <details>
             <summary>How far ahead should I order?</summary>
-            <p>As early as you can, especially around graduation season. Tell us your event date in your request and we'll confirm the timing before we start.</p>
+            <p>As early as you can, especially around graduation season. Once you approve your design, orders usually ship in 5–7 business days, and the request form shows your estimated ship date. Tell us your event date and we'll confirm the timing before we start.</p>
           </details>
           <details>
             <summary>Can I make changes to my design?</summary>
@@ -297,6 +297,8 @@
           </select>
           <label for="date">Event date</label>
           <input id="date" type="date" name="event-date" />
+          <div class="ship-estimate" id="ship-estimate" aria-live="polite" hidden></div>
+          <input type="hidden" name="estimated-ship-date" id="estimated-ship-date" value="" />
           <label for="message">Tell us your idea</label>
           <textarea id="message" name="message" rows="4" placeholder="Colors, theme, names, quantities, anything that helps."></textarea>
           <button type="submit" class="btn">Start your design</button>

@@ -96,3 +96,80 @@
     startX = null;
   });
 })();
+
+// Estimated ship date on the request form, repeated on the thank-you page.
+// Orders ship SHIP_MIN to SHIP_MAX business days (Mon to Fri) after the design is approved.
+(function () {
+  var SHIP_MIN = 5;
+  var SHIP_MAX = 7;
+  var KEY = 'curatedpress-ship-estimate';
+
+  function addBusinessDays(from, days) {
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    while (days > 0) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0 && d.getDay() !== 6) days--;
+    }
+    return d;
+  }
+  function fmt(d) {
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  // Thank-you page: show the estimate saved when the form was sent.
+  var thanks = document.getElementById('thanks-ship');
+  if (thanks) {
+    var saved = null;
+    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (saved) {
+      thanks.innerHTML = 'Estimated ship date: <strong></strong><br>That’s ' + SHIP_MIN + '–' + SHIP_MAX +
+        ' business days after you approve your design. We’ll confirm the exact date with you.';
+      thanks.querySelector('strong').textContent = saved;
+      thanks.hidden = false;
+    }
+    return;
+  }
+
+  var box = document.getElementById('ship-estimate');
+  var field = document.getElementById('estimated-ship-date');
+  var product = document.getElementById('product');
+  var eventDate = document.getElementById('date');
+  if (!box || !field || !product) return;
+
+  function update() {
+    if (!product.value) { box.hidden = true; field.value = ''; return; }
+    var today = new Date();
+    var early = addBusinessDays(today, SHIP_MIN);
+    var late = addBusinessDays(today, SHIP_MAX);
+    var range = fmt(early) + ' – ' + fmt(late);
+    field.value = range + ' (if approved ' + fmt(today) + ')';
+
+    box.innerHTML = 'Estimated ship date: <strong></strong> if your design is approved today. ' +
+      'Orders ship ' + SHIP_MIN + '–' + SHIP_MAX + ' business days after you approve your design.';
+    box.querySelector('strong').textContent = range;
+
+    // Warn when the event is before the latest ship date plus a few days for delivery.
+    if (eventDate && eventDate.value) {
+      var p = eventDate.value.split('-');
+      var ev = new Date(+p[0], +p[1] - 1, +p[2]);
+      var cutoff = new Date(late.getFullYear(), late.getMonth(), late.getDate() + 3);
+      if (ev < cutoff) {
+        var warn = document.createElement('span');
+        warn.className = 'ship-estimate__warn';
+        warn.textContent = 'Your event is coming up soon. Send your request anyway and we’ll tell you honestly whether we can make it in time.';
+        box.appendChild(warn);
+      }
+    }
+    box.hidden = false;
+  }
+
+  product.addEventListener('change', update);
+  if (eventDate) { eventDate.addEventListener('change', update); eventDate.addEventListener('input', update); }
+  update();
+
+  var form = box.closest('form');
+  if (form) form.addEventListener('submit', function () {
+    update();
+    try { sessionStorage.setItem(KEY, field.value.replace(/ \(if approved.*\)$/, '')); } catch (e) {}
+  });
+})();

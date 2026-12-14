@@ -23,13 +23,15 @@ Live site: https://curatedpress.netlify.app/
 - [x] Responsive for phones (320px+), tablets and desktops, with a mobile menu
 - [x] Bigger tap targets on touch screens
 - [x] Readable text contrast in both themes (WCAG AA)
+- [x] Estimated ship date on the request form (5–7 business days after design approval), sent with the request and shown on the thank-you page
 
 **Quality check: done so far**
 - [ ] Theme buttons switch instantly, and the choice survives a reload
 - [ ] With System selected, switching your phone's light or dark mode changes the site
 - [ ] On your phone, the ☰ menu opens, its links jump to the right section, and it closes
 - [ ] Page looks right on your phone, a tablet (or a narrow browser window) and a computer
-- [ ] Send one test request and confirm it shows up in Netlify under **Forms → inquiry**
+- [ ] Send one test request and confirm it shows up in Netlify under **Forms → inquiry**, including the estimated ship date
+- [ ] Pick a product on the form: the estimated ship date appears and skips weekends; an event date within ~2 weeks shows the "coming up soon" note
 - [ ] You're happy with the wording, colors and press illustration
 
 ---
@@ -111,7 +113,7 @@ Live site: https://curatedpress.netlify.app/
 - [ ] Customer dashboard: order status (Received → Designing → Design ready → Approved → Making → Ready for pickup/shipped)
 - [ ] Design approval online: customer views the design, leaves comments, clicks Approve
 - [ ] Admin page for you (login protected): all orders, update status, upload designs, add notes
-- [ ] Automatic email when an order's status changes
+- [ ] Automatic email when an order's status changes, including a "your order is in process" reminder with the estimated ship date
 - [ ] Payments linked to orders (Stripe Checkout and webhooks)
 - [ ] Gallery, prices and FAQ editable from the admin page, with no code changes
 - [ ] Backups and privacy basics (who can see what, deleting customer data on request)

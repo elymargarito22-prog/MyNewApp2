@@ -25,6 +25,7 @@ Live site: https://curatedpress.netlify.app/
 - [x] Readable text contrast in both themes (WCAG AA)
 - [x] More products: cups and mugs, invitations, bookmarks, ornaments and tote bags, with photos, gallery filter (Gifts & more) and form options
 - [x] Aesthetic refresh: elegant italic serif accents (Instrument Serif), photos on product cards, arch-shaped product tiles, featured gallery tile
+- [x] Example designs in the gallery: "Gracias Mamá" graduation cap with a red and blue butterfly, and a sea turtle tote bag
 - [x] Tapping a product (card or tile) pre-selects it on the request form
 - [x] Estimated ship date on the request form (5–7 business days after design approval), sent with the request and shown on the thank-you page
 

@@ -179,7 +179,8 @@ a { color: inherit; }
 }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .nav__links { display: flex; align-items: center; gap: 28px; }
-.nav__links a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .95rem; }
+.nav__links a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; }
+.nav__cta { white-space: nowrap; }
 .nav__links a:not(.btn):hover { color: var(--text); }
 
 /* Hero */
@@ -686,14 +687,61 @@ blockquote p {
 /* Thanks page */
 .thanks { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
 
+/* About the designer */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.about__art { margin: 0; max-width: 420px; justify-self: center; width: 100%; }
+.designer { display: block; width: 100%; height: auto; overflow: visible; }
+.about__text .section__title { margin-bottom: 28px; }
+.about__text p { color: var(--soft); margin: 0 0 16px; max-width: 560px; }
+.about__text .eyebrow { margin-bottom: 16px; }
+.about__lede { font-size: 1.25rem; color: var(--text) !important; }
+.about__sign { margin-top: 24px !important; font-size: 1.7rem; color: var(--accent-2) !important; }
+.about__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text) !important;
+  font-weight: 600;
+  font-size: .9rem;
+}
+.about__badge span { color: var(--accent-2); }
+
+/* Gentle animation: blinking, twinkling sparkles, swaying tassel */
+.designer .d-eyes { transform-box: fill-box; transform-origin: center; animation: d-blink 5s infinite; }
+.designer .d-spark { transform-box: fill-box; transform-origin: center; animation: d-twinkle 2.6s ease-in-out infinite; }
+.designer .d-spark--2 { animation-delay: .9s; }
+.designer .d-spark--3 { animation-delay: 1.7s; }
+.designer .d-tassel { transform-box: fill-box; transform-origin: top center; animation: d-sway 3.2s ease-in-out infinite; }
+.designer .d-earring { transform-box: fill-box; transform-origin: center; animation: d-twinkle 3.4s ease-in-out infinite .4s; }
+@keyframes d-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes d-twinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(.55) rotate(25deg); opacity: .45; } }
+@keyframes d-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .designer .d-eyes, .designer .d-spark, .designer .d-tassel, .designer .d-earring { animation: none; }
+}
+
 /* Stack the hero below desktop widths */
 @media (max-width: 1024px) {
   .hero__grid { grid-template-columns: 1fr; gap: 40px; }
   .hero__art { max-width: 460px; }
+  .about__grid { gap: 40px; }
 }
 
 /* Tablet: 2 columns, with an odd last card spanning the full row */
 @media (max-width: 960px) {
+  .nav__links { gap: 12px; }
+  .nav__links > a { display: none; }
+  .nav__toggle { display: grid; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery__item--feature { grid-row: auto; }
   .gallery__item--feature .gallery__open { aspect-ratio: 16 / 11; height: auto; }
@@ -721,13 +769,15 @@ blockquote p {
   .wrap { padding: 0 16px; }
   .nav__inner { height: 60px; }
   .nav__links { gap: 8px; }
-  .nav__links > a, .nav__cta { display: none; }
-  .nav__toggle { display: grid; }
+  .nav__cta { display: none; }
   .hero { padding: 64px 0 64px; }
   .lede { font-size: 1.05rem; margin: 22px 0 32px; }
   .section, .band { padding: 64px 0; }
   .section__title { margin-bottom: 32px; }
   .cards, .steps { grid-template-columns: 1fr; }
+  .about__grid { grid-template-columns: 1fr; gap: 24px; }
+  .about__art { max-width: 300px; }
+  .about__lede { font-size: 1.12rem; }
   .cards .card:last-child:nth-child(odd) { grid-column: auto; }
   .card { --card-pad: 24px; }
   .more__grid { grid-auto-columns: 44%; gap: 16px; }

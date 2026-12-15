@@ -22,8 +22,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
   });
-  // Close the menu if the screen grows past the phone layout (e.g. rotating a tablet).
-  window.matchMedia('(min-width: 761px)').addEventListener('change', function (mq) {
+  // Close the menu if the screen grows past the tablet layout (e.g. rotating a tablet).
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (mq) {
     if (mq.matches) setOpen(false);
   });
 })();

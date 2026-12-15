@@ -687,6 +687,39 @@ blockquote p {
 /* Thanks page */
 .thanks { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
 
+/* Pricing panel */
+.pricing {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 56px;
+  margin-top: 72px;
+  padding: 36px 44px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 140% at 0% 0%, var(--glow-a), transparent 60%),
+    radial-gradient(70% 140% at 100% 100%, var(--glow-b), transparent 60%),
+    var(--bg-alt);
+}
+.pricing .eyebrow { margin: 0 0 6px; }
+.pricing__range {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.pricing__range .serif { font-size: .62em; color: var(--accent-2); letter-spacing: 0; }
+.pricing__copy {
+  display: flex;
+  align-items: center;
+  gap: 20px 32px;
+}
+.pricing__copy p { margin: 0; color: var(--soft); max-width: 520px; }
+.pricing__copy .btn { flex-shrink: 0; }
+
 /* About the designer */
 .about__grid {
   display: grid;
@@ -735,6 +768,7 @@ blockquote p {
   .hero__grid { grid-template-columns: 1fr; gap: 40px; }
   .hero__art { max-width: 460px; }
   .about__grid { gap: 40px; }
+  .pricing { grid-template-columns: 1fr; }
 }
 
 /* Tablet: 2 columns, with an odd last card spanning the full row */
@@ -776,6 +810,8 @@ blockquote p {
   .section__title { margin-bottom: 32px; }
   .cards, .steps { grid-template-columns: 1fr; }
   .about__grid { grid-template-columns: 1fr; gap: 24px; }
+  .pricing { margin-top: 56px; padding: 28px 22px; border-radius: 20px; }
+  .pricing__copy { flex-direction: column; align-items: stretch; }
   .about__art { max-width: 300px; }
   .about__lede { font-size: 1.12rem; }
   .cards .card:last-child:nth-child(odd) { grid-column: auto; }

@@ -50,7 +50,8 @@ Live site: https://curatedpress.netlify.app/
 - [x] Footer links and a photo credits page
 - [ ] Replace sample photos with photos of your own labels, caps and stoles
 - [ ] Real photo of your press, Cricut or workspace
-- [ ] "Starting at" prices for each product (send your prices)
+- [x] Price range on the site: $5 to $40 per piece, depending on product and quantity (pricing panel, FAQ and request form)
+- [ ] Optional: "starting at" price for each product
 - [ ] 2–3 real customer reviews (send them with permission to post)
 - [x] "Meet the designer" section with an animated cartoon illustration and a blurb (college student, two months since launch)
 - [ ] Optional: swap the illustration for a real photo, and add your first name to the blurb

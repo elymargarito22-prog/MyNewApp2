@@ -52,7 +52,7 @@ Live site: https://curatedpress.netlify.app/
 - [ ] Real photo of your press, Cricut or workspace
 - [ ] "Starting at" prices for each product (send your prices)
 - [ ] 2–3 real customer reviews (send them with permission to post)
-- [x] "Meet the designer" section with an animated cartoon illustration and a blurb (college student, one year since launch)
+- [x] "Meet the designer" section with an animated cartoon illustration and a blurb (college student, two months since launch)
 - [ ] Optional: swap the illustration for a real photo, and add your first name to the blurb
 - [ ] Footer: email, Instagram, TikTok and Facebook links (send your handles)
 

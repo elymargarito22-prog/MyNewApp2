@@ -173,3 +173,15 @@
     try { sessionStorage.setItem(KEY, field.value.replace(/ \(if approved.*\)$/, '')); } catch (e) {}
   });
 })();
+
+// Product links ("Design my cap", "Cups & mugs", ...) pre-select that product in the request form.
+(function () {
+  var select = document.getElementById('product');
+  if (!select) return;
+  document.querySelectorAll('[data-product]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      select.value = a.dataset.product;
+      select.dispatchEvent(new Event('change'));
+    });
+  });
+})();

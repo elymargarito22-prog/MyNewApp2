@@ -33,6 +33,6 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 
 1. Save the photo as WebP, about 800px wide, in `images/`.
 2. In `index.html`, copy one `<li class="gallery__item">` block inside the gallery and change
-   `data-category` (`labels`, `caps`, `stoles` or `studio`), the image path, the `alt` description
+   `data-category` (`labels`, `caps`, `stoles`, `gifts` or `studio`), the image path, the `alt` description
    and the caption.
 3. Remove the sample photos you no longer need, and their entries in `credits.html`.

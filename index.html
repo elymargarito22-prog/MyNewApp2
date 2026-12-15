@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Curated Press · custom party labels, graduation caps and stoles</title>
-  <meta name="description" content="Curated Press designs custom party labels, graduation caps and graduation stoles, made one at a time for your big day." />
+  <meta name="description" content="Curated Press designs custom party labels, graduation caps and stoles, plus cups, invitations, bookmarks, ornaments and tote bags, made one at a time for your big day." />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#12142A" media="(prefers-color-scheme: dark)" />
@@ -14,7 +14,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js"></script>
 </head>
@@ -65,11 +65,12 @@
         <p class="eyebrow">Curated Press · custom designs, made by hand</p>
         <h1>
           Your big day deserves more than a template.
-          <span class="grad grad--block">Designed just for you.</span>
+          <span class="grad grad--block serif">Designed just for you.</span>
         </h1>
         <p class="lede">
-          Custom party labels, graduation caps and graduation stoles, designed one
-          at a time by a real person who wants to hear your story.
+          Custom party labels, graduation caps and stoles, plus cups, invitations,
+          bookmarks, ornaments and tote bags, designed one at a time by a real
+          person who wants to hear your story.
         </p>
         <div class="cta-row">
           <a href="#contact" class="btn">Start your design</a>
@@ -124,35 +125,82 @@
     <!-- What we make -->
     <section class="section" id="designs">
       <div class="wrap">
-        <h2 class="section__title">What we make</h2>
+        <h2 class="section__title">What we <em class="serif">make</em></h2>
         <div class="cards">
           <article class="card">
+            <img class="card__img" src="/images/party-table.webp" width="798" height="532" loading="lazy" decoding="async" alt="A party table with tiny wrapped bouquets and sparklers" />
             <p class="card__tag">Birthdays · showers · celebrations</p>
             <h3>Party labels</h3>
             <p>
               Water bottles, favors, treat bags and jars. The little details that
               tie the whole party together and make the photos pop.
             </p>
-            <a href="#contact" class="link">Label my party →</a>
+            <a href="#contact" class="link" data-product="Party labels">Label my party →</a>
           </article>
           <article class="card">
+            <img class="card__img" src="/images/graduation-caps.webp" width="798" height="532" loading="lazy" decoding="async" alt="Rows of graduates wearing mortarboard caps" />
             <p class="card__tag">Graduates · class of this year</p>
             <h3>Graduation caps</h3>
             <p>
               You worked hard for that cap. Let's make it say something: your name,
               your major, your inside joke, your thank-you to mom.
             </p>
-            <a href="#contact" class="link">Design my cap →</a>
+            <a href="#contact" class="link" data-product="Graduation cap">Design my cap →</a>
           </article>
           <article class="card">
+            <img class="card__img" src="/images/graduation-stole.webp" width="800" height="963" loading="lazy" decoding="async" alt="A graduate wearing a gold and black kente stole" />
             <p class="card__tag">High school · college · honors</p>
             <h3>Graduation stoles</h3>
             <p>
               A stole that tells your story across the stage: your school colors,
               your name, your flag, your class year.
             </p>
-            <a href="#contact" class="link">Design my stole →</a>
+            <a href="#contact" class="link" data-product="Graduation stole">Design my stole →</a>
           </article>
+        </div>
+
+        <div class="more">
+          <div class="more__head">
+            <h3 class="more__title">And so much <em class="serif">more</em></h3>
+            <p>Gifts, keepsakes and little extras, personalized the same careful way. Tap one to start your design.</p>
+          </div>
+          <ul class="more__grid">
+            <li>
+              <a href="#contact" class="more__item" data-product="Cups or mugs">
+                <img class="more__img" src="/images/cups.webp" width="800" height="533" loading="lazy" decoding="async" alt="A polka-dot cup of coffee on a saucer with heart-shaped cookies" />
+                <span class="more__name">Cups &amp; mugs</span>
+                <span class="more__hint">Names, dates, inside jokes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="more__item" data-product="Invitations">
+                <img class="more__img" src="/images/invitations.webp" width="800" height="1000" loading="lazy" decoding="async" alt="A cream invitation card reading You’re invited, Let’s celebrate, on a lavender envelope with a blue star seal" />
+                <span class="more__name">Invitations</span>
+                <span class="more__hint">Birthdays, showers, weddings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="more__item" data-product="Bookmarks">
+                <img class="more__img" src="/images/bookmarks.webp" width="720" height="600" loading="lazy" decoding="async" alt="A collection of hand-painted watercolor bookmarks laid out on a dark floor" />
+                <span class="more__name">Bookmarks</span>
+                <span class="more__hint">Favors and reading gifts</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="more__item" data-product="Ornaments">
+                <img class="more__img" src="/images/ornaments.webp" width="800" height="534" loading="lazy" decoding="async" alt="A silver bell ornament with a bow hanging on a glowing Christmas tree" />
+                <span class="more__name">Ornaments</span>
+                <span class="more__hint">First Christmas, keepsakes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="more__item" data-product="Tote bags">
+                <img class="more__img" src="/images/tote-bags.webp" width="450" height="600" loading="lazy" decoding="async" alt="A white canvas tote bag printed with Happiness and Love, lying on sand beside a drawn heart" />
+                <span class="more__name">Tote bags</span>
+                <span class="more__hint">Bridal parties, teachers, teams</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -160,15 +208,23 @@
     <!-- Gallery -->
     <section class="section" id="gallery">
       <div class="wrap">
-        <h2 class="section__title">A look at what we make</h2>
+        <h2 class="section__title">A look at <em class="serif">our work</em></h2>
         <div class="filters" role="group" aria-label="Filter photos">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter" data-filter="labels" aria-pressed="false">Party labels</button>
           <button type="button" class="filter" data-filter="caps" aria-pressed="false">Graduation caps</button>
           <button type="button" class="filter" data-filter="stoles" aria-pressed="false">Graduation stoles</button>
+          <button type="button" class="filter" data-filter="gifts" aria-pressed="false">Gifts &amp; more</button>
           <button type="button" class="filter" data-filter="studio" aria-pressed="false">Studio</button>
         </div>
         <ul class="gallery">
+          <li class="gallery__item gallery__item--feature" data-category="gifts">
+            <button type="button" class="gallery__open" aria-label="Enlarge image: custom invitation design">
+              <img src="/images/invitations.webp" width="800" height="1000" loading="lazy" decoding="async"
+                   alt="A cream invitation card reading You’re invited, Let’s celebrate, on a lavender envelope with a blue star seal" />
+              <span class="gallery__caption">Invitations</span>
+            </button>
+          </li>
           <li class="gallery__item" data-category="labels">
             <button type="button" class="gallery__open" aria-label="Enlarge photo: party table with tiny bouquets and sparklers">
               <img src="/images/party-table.webp" width="798" height="532" loading="lazy" decoding="async"
@@ -197,15 +253,43 @@
               <span class="gallery__caption">Cricut cutting in the studio</span>
             </button>
           </li>
+          <li class="gallery__item" data-category="gifts">
+            <button type="button" class="gallery__open" aria-label="Enlarge photo: cups and mugs">
+              <img src="/images/cups.webp" width="800" height="533" loading="lazy" decoding="async"
+                   alt="A polka-dot cup of coffee on a saucer with heart-shaped cookies" />
+              <span class="gallery__caption">Cups &amp; mugs</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="gifts">
+            <button type="button" class="gallery__open" aria-label="Enlarge photo: bookmarks">
+              <img src="/images/bookmarks.webp" width="720" height="600" loading="lazy" decoding="async"
+                   alt="A collection of hand-painted watercolor bookmarks laid out on a dark floor" />
+              <span class="gallery__caption">Bookmarks</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="gifts">
+            <button type="button" class="gallery__open" aria-label="Enlarge photo: ornaments">
+              <img src="/images/ornaments.webp" width="800" height="534" loading="lazy" decoding="async"
+                   alt="A silver bell ornament with a bow hanging on a glowing Christmas tree" />
+              <span class="gallery__caption">Ornaments</span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="gifts">
+            <button type="button" class="gallery__open" aria-label="Enlarge photo: tote bags">
+              <img src="/images/tote-bags.webp" width="450" height="600" loading="lazy" decoding="async"
+                   alt="A white canvas tote bag printed with Happiness and Love, lying on sand beside a drawn heart" />
+              <span class="gallery__caption">Tote bags</span>
+            </button>
+          </li>
         </ul>
-        <p class="muted gallery__note">Sample photos for inspiration, used under free licenses (<a href="/credits.html">photo credits</a>). Photos of our own projects are coming soon.</p>
+        <p class="muted gallery__note">Sample photos and mockups for inspiration, used under free licenses (<a href="/credits.html">photo credits</a>). Photos of our own projects are coming soon.</p>
       </div>
     </section>
 
     <!-- How it works -->
     <section class="section" id="how">
       <div class="wrap">
-        <h2 class="section__title">Simple, personal, no guesswork.</h2>
+        <h2 class="section__title">Simple, personal, <em class="serif">no guesswork.</em></h2>
         <ol class="steps">
           <li class="step">
             <span class="step__num">01</span>
@@ -243,7 +327,7 @@
     <!-- FAQ -->
     <section class="section" id="faq">
       <div class="wrap faq">
-        <h2 class="section__title">Questions, answered</h2>
+        <h2 class="section__title">Questions, <em class="serif">answered</em></h2>
         <div class="faq__list">
           <details>
             <summary>How far ahead should I order?</summary>
@@ -277,7 +361,7 @@
     <section class="section join" id="contact">
       <div class="wrap join__inner">
         <div>
-          <h2 class="section__title">Let's make something you'll love.</h2>
+          <h2 class="section__title">Let's make something <em class="serif">you'll love.</em></h2>
           <p class="muted">Tell us a little about your event. We'll reach out to talk ideas, timing and pricing.</p>
         </div>
         <form name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="form">
@@ -293,6 +377,11 @@
             <option>Party labels</option>
             <option>Graduation cap</option>
             <option>Graduation stole</option>
+            <option>Cups or mugs</option>
+            <option>Invitations</option>
+            <option>Bookmarks</option>
+            <option>Ornaments</option>
+            <option>Tote bags</option>
             <option>Something else</option>
           </select>
           <label for="date">Event date</label>

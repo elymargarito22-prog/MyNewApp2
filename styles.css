@@ -21,6 +21,7 @@
   --shadow: 0 1px 2px rgba(29, 33, 64, .04), 0 8px 24px rgba(117, 88, 196, .08);
   --radius: 14px;
   --font: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   color-scheme: light;
 }
 
@@ -115,6 +116,16 @@ a { color: inherit; }
   background-clip: text;
   color: transparent;
 }
+
+/* Elegant italic serif accent for highlight words */
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.section__title .serif { color: var(--accent-2); padding-right: .04em; }
+.hero h1 .serif { font-size: 1.08em; line-height: 1; padding-bottom: .06em; }
 
 /* Wordmark */
 .wordmark {
@@ -271,9 +282,11 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -0.01em; }
   gap: 20px;
 }
 .card {
+  --card-pad: 30px;
   display: flex;
   flex-direction: column;
-  padding: 30px;
+  padding: var(--card-pad);
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -282,6 +295,82 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -0.01em; }
 }
 .card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .card p { color: var(--soft); margin: 0 0 24px; }
+.card__img {
+  display: block;
+  width: calc(100% + 2 * var(--card-pad));
+  max-width: none;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 24px;
+  height: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg-alt);
+  transition: transform .5s ease;
+}
+.card:hover .card__img { transform: scale(1.03); }
+
+/* "And so much more": arch-shaped photo tiles */
+.more { margin-top: 88px; }
+.more__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-bottom: 32px;
+}
+.more__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.more__title .serif { color: var(--accent-2); }
+.more__head p { margin: 0; max-width: 420px; color: var(--soft); }
+.more__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.more__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 999px 999px 20px 20px;
+}
+.more__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 20px 20px;
+  background: var(--bg-alt);
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 8px var(--bg), 0 0 0 9px var(--border);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.more__item:hover .more__img {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 8px var(--bg), 0 0 0 9px var(--lavender), 0 18px 30px -12px var(--ring);
+}
+.more__item:focus-visible { outline: 3px solid var(--accent); outline-offset: 12px; }
+.more__name {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.more__hint { margin-top: 4px; color: var(--muted); font-size: .88rem; }
 .card .link { margin-top: auto; }
 .card__tag {
   font-size: .78rem;
@@ -318,11 +407,13 @@ h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -0.01em; }
 blockquote { margin: 0 0 64px; }
 blockquote p {
   margin: 0;
-  max-width: 900px;
-  font-size: clamp(1.7rem, 3.8vw, 2.9rem);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  max-width: 960px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 .stats {
   list-style: none;
@@ -332,7 +423,7 @@ blockquote p {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 32px;
 }
-.stats strong { display: block; margin-bottom: 4px; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; color: var(--accent); letter-spacing: -0.03em; }
+.stats strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 400; color: var(--accent); letter-spacing: -0.01em; }
 .stats span { color: var(--soft); }
 
 .manifesto {
@@ -476,6 +567,8 @@ blockquote p {
   gap: 16px;
 }
 .gallery__item[hidden] { display: none; }
+.gallery__item--feature { grid-column: span 2; grid-row: span 2; }
+.gallery__item--feature .gallery__open { aspect-ratio: auto; height: 100%; min-height: 100%; }
 .gallery__open {
   position: relative;
   display: block;
@@ -602,7 +695,22 @@ blockquote p {
 /* Tablet: 2 columns, with an odd last card spanning the full row */
 @media (max-width: 960px) {
   .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery__item--feature { grid-row: auto; }
+  .gallery__item--feature .gallery__open { aspect-ratio: 16 / 11; height: auto; }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  /* Swipeable row of arch tiles */
+  .more { margin-top: 64px; }
+  .more__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(170px, 27%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10px 10px 16px;
+    margin: 0 -10px;
+    scrollbar-width: thin;
+  }
+  .more__grid > li { scroll-snap-align: start; }
   .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .join__inner { grid-template-columns: 1fr; gap: 28px; max-width: 640px; }
@@ -621,7 +729,9 @@ blockquote p {
   .section__title { margin-bottom: 32px; }
   .cards, .steps { grid-template-columns: 1fr; }
   .cards .card:last-child:nth-child(odd) { grid-column: auto; }
-  .card { padding: 24px; }
+  .card { --card-pad: 24px; }
+  .more__grid { grid-auto-columns: 44%; gap: 16px; }
+  .more__name { font-size: 1.4rem; margin-top: 18px; }
   .steps { gap: 32px; }
   blockquote { margin-bottom: 44px; }
   .stats { gap: 24px; }

@@ -23,6 +23,9 @@ Live site: https://curatedpress.netlify.app/
 - [x] Responsive for phones (320px+), tablets and desktops, with a mobile menu
 - [x] Bigger tap targets on touch screens
 - [x] Readable text contrast in both themes (WCAG AA)
+- [x] More products: cups and mugs, invitations, bookmarks, ornaments and tote bags, with photos, gallery filter (Gifts & more) and form options
+- [x] Aesthetic refresh: elegant italic serif accents (Instrument Serif), photos on product cards, arch-shaped product tiles, featured gallery tile
+- [x] Tapping a product (card or tile) pre-selects it on the request form
 - [x] Estimated ship date on the request form (5–7 business days after design approval), sent with the request and shown on the thank-you page
 
 **Quality check: done so far**
@@ -33,6 +36,7 @@ Live site: https://curatedpress.netlify.app/
 - [ ] Send one test request and confirm it shows up in Netlify under **Forms → inquiry**, including the estimated ship date
 - [ ] Pick a product on the form: the estimated ship date appears and skips weekends; an event date within ~2 weeks shows the "coming up soon" note
 - [ ] You're happy with the wording, colors and press illustration
+- [ ] The new products, photos and serif headings look right to you on phone and computer; swipe the "And so much more" row on your phone
 
 ---
 
